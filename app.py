@@ -9,9 +9,7 @@ app.secret_key = os.environ.get("SCADA_SECRET_KEY", "scada-project-secret-key")
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(minutes=5)
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
 
-# Credentials are read from the environment so they are not hard-coded in
-# source control. The defaults below are development-only placeholders and
-# should be overridden (e.g. export SCADA_ADMIN_PASSWORD=...) before any demo.
+
 users = {
     "admin": {
         "password": generate_password_hash(
@@ -90,12 +88,7 @@ def record_audit_event(username, role, action, details=""):
 
 initialize_database()
 
-# The HMI connects through the read-only Modbus proxy (modbus_firewall.py),
-# which forwards to the real OpenPLC. Defence in depth: even a compromised
-# HMI host cannot issue Modbus writes to the PLC.
-#   HMI --(MODBUS_HOST:MODBUS_PORT = 127.0.0.1:5020)--> proxy --> OpenPLC:502
-# To bypass the proxy and talk straight to the PLC, set MODBUS_PORT=502 and
-# MODBUS_HOST to the PLC IP.
+
 MODBUS_HOST = os.environ.get("MODBUS_HOST", "127.0.0.1")
 MODBUS_PORT = int(os.environ.get("MODBUS_PORT", "5020"))
 
