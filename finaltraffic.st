@@ -1,14 +1,4 @@
-(* Traffic light controller, Student 1
-   Structured Text for OpenPLC
 
-   Phases (30 s cycle):
-     0 NS green 10 s | 1 NS yellow 3 s | 2 all red 2 s
-     3 EW green 10 s | 4 EW yellow 3 s | 5 all red 2 s
-
-   Modbus contract:
-     Coils:  0 NS_Red, 1 NS_Yellow, 2 NS_Green, 3 EW_Red, 4 EW_Yellow, 5 EW_Green, 6 Manual
-     Holding registers: 0 Phase, 1 Time_Left
-*)
 
 PROGRAM traffic_light
 VAR
